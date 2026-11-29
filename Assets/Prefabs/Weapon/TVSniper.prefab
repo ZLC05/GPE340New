@@ -203,6 +203,8 @@ MonoBehaviour:
     lifespan: 2
     width: 0.2
   laserBeamPrefab: {fileID: 8205121111169936334, guid: ab6b855bc51b0b6439fbe826782a34a6, type: 3}
+  accuracy: 0
+  maxAccuracy: 0
 --- !u!114 &6551599458375272323
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -346,7 +348,7 @@ AudioSource:
   m_GameObject: {fileID: 4821906356041786617}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: -5283970749508400007, guid: 6f80afeaaf015414697830e08a8e09ae, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 922b7dda385b4a9479b9ba9391e09d3d, type: 3}
   m_PlayOnAwake: 0

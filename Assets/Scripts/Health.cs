@@ -1,11 +1,17 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.UI;
 
 public class Health : MonoBehaviour
 {
     [Header("Default Data")]
     public float currentHealth;
     public float maxHealth;
+
+    [Header("UI (Optional)")]
+    public TextMeshProUGUI healthtext;
+
     [Header("Events")]
 
     [Tooltip("When Taking Damage, Play this")] 
@@ -17,6 +23,8 @@ public class Health : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        updateHealthText();
+
     }
 
     // Update is called once per frame
@@ -27,6 +35,8 @@ public class Health : MonoBehaviour
 
     public void TakeDamage(float damageDone)
     {
+
+
         // Debug 
         Debug.Log("Damage has been dealt! " + damageDone);
 
@@ -44,8 +54,17 @@ public class Health : MonoBehaviour
 
         //When taking damage, invoke the function attached to the unity event
         OnTakeDamage.Invoke();
+
+        updateHealthText();
     }
 
+    void updateHealthText()
+    {
+        if (healthtext != null)
+        {
+            healthtext.text = "HEALTH:\n" + currentHealth + "/" + maxHealth;
+        }
+    }
     public void Die()
     {
         //Die lol

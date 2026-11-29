@@ -3,14 +3,19 @@ using UnityEngine;
 
 public class EnemySpawnSystem : MonoBehaviour
 {
+    //types of enemys
     public GameObject[] Enemys;
 
+    //active enemys in the scene
     public List<GameObject> activeEnemys = new List<GameObject>();
 
+    //maximum amount of enemys
     public float maxEnemys;
 
+    //spawn locations of the enemys
     public GameObject[] spawnLocations;
 
+    //the enemy spawn interval
     public float spawnInterval;
     float maxSpawnInterval;
     // Start is called once before the first execution of Update after the MonoBehaviour is created

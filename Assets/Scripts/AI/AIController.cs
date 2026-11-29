@@ -5,6 +5,8 @@ using UnityEngine.AI;
 
 public class AIController : Controller
 {
+    public GameObject enemyPawnSummon;
+
     public NavMeshAgent agent;
     public float stoppingDistance;
     public Transform targetTransform;
@@ -18,7 +20,33 @@ public class AIController : Controller
         base.Start();
         ControllerPlayer player = FindFirstObjectByType<ControllerPlayer>();
         targetTransform = player.pawn.transform;
+        SummonPawn();
     }
+
+    public void SummonPawn()
+    {
+        GameObject summonedPawn = Instantiate(enemyPawnSummon, transform.position, Quaternion.identity);
+        PawnHuman summonedPawnScript = summonedPawn.GetComponent<PawnHuman>();
+        pawn = summonedPawn.GetComponent<Pawn>();
+        agent = summonedPawn.GetComponent<NavMeshAgent>();
+        summonedPawnScript.controller = GetComponent<Controller>();
+        // Set the stopping distance
+        agent.stoppingDistance = stoppingDistance;
+
+        // Set the max speed of the AI from the pawn data
+        agent.speed = pawn.moveSpeed;
+
+        // Set the max rotation speed of the AI from the pawn data
+        agent.angularSpeed = pawn.rotationSpeed;
+
+        // Disable movement and rotation from the NavMeshAgent
+        agent.updatePosition = false;
+        agent.updateRotation = false;
+
+    }
+    
+    
+
 
     public override void Posess(Pawn pawnToPossess)
     {
@@ -58,6 +86,10 @@ public class AIController : Controller
     protected override void Update()
     {
         // Do what all controllers do each frame (Make Decisions)
+        if (pawn == null)
+        {
+            Destroy(this.gameObject);
+        }
         base.Update();
         MakeDecisions();
     }
