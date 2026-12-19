@@ -178,6 +178,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   ammoText: {fileID: 0}
+  dontUpdateUI: 1
 --- !u!1 &5242947379843757696
 GameObject:
   m_ObjectHideFlags: 0

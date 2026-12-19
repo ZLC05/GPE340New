@@ -240,6 +240,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   ammoText: {fileID: 0}
+  dontUpdateUI: 1
 --- !u!114 &5166072812546964904
 MonoBehaviour:
   m_ObjectHideFlags: 0

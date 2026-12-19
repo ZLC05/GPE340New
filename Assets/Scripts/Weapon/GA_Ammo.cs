@@ -19,7 +19,10 @@ public class GA_Ammo : MonoBehaviour
     private void Start()
     {
 
-        ammoText = GameObject.Find("AmmoTextField").GetComponent<TextMeshProUGUI>();
+
+        if (dontUpdateUI) ammoText = GameObject.Find("AmmoTextField").GetComponent<TextMeshProUGUI>();
+        
+        
         ammo = maxAmmo;
         updateAmmoUI();
         
@@ -46,10 +49,10 @@ public class GA_Ammo : MonoBehaviour
 
     public void SubtractAmmo(int ammoToLose)
     {
-        updateAmmoUI();
+        if (dontUpdateUI) updateAmmoUI();
         ammo -= ammoToLose;
         ammo = Mathf.Clamp(ammo, 0, maxAmmo);
-        updateAmmoUI();
+        if (dontUpdateUI) updateAmmoUI();
     }
 
 
@@ -58,7 +61,8 @@ public class GA_Ammo : MonoBehaviour
         
         ammo = maxAmmo;
         ammo = Mathf.Clamp(ammo, 0, maxAmmo);
-        updateAmmoUI();
+
+        if (dontUpdateUI) updateAmmoUI();
     }
 
     void updateAmmoUI()

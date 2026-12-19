@@ -713,7 +713,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4293711505090539306, guid: c69200d40addd5a4e8b4bef78067b090, type: 3}
       propertyPath: dontUpdateUI
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6982377468025397130, guid: c69200d40addd5a4e8b4bef78067b090, type: 3}
       propertyPath: fireRate
