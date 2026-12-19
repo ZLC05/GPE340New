@@ -25,10 +25,20 @@ public class PawnHuman : Pawn
     //equip weapon
     public override void Equip(GameObject weaponPrefab)
     {
+        if(weapon != null)
+        {
+            Destroy(weapon.gameObject);
+        }
+
+
         //TODO: mount position
         GameObject newWeapon = Instantiate<GameObject>(weaponPrefab.gameObject,weaponMount.position, weaponMount.rotation) as GameObject;
 
         newWeapon.transform.parent = weaponMount;
+
+        newWeapon.transform.position = weaponMount.position;
+
+        weapon = newWeapon.GetComponent<Weapon>();
     }
 
 

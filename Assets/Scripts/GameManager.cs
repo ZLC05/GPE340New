@@ -38,6 +38,17 @@ public class GameManager : MonoBehaviour
         Debug.Log("Here to see the others?");
     }
 
+    public void GoToTut()
+    {
+        SceneManager.LoadScene(5);
+        Debug.Log("Here to see the others?");
+    }
+
+    public void GoToSet()
+    {
+        SceneManager.LoadScene(6);
+        Debug.Log("Here to see the others?");
+    }
 
     public void QuitGame()
     {

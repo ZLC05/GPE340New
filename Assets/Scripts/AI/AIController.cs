@@ -88,7 +88,10 @@ public class AIController : Controller
         // Do what all controllers do each frame (Make Decisions)
         if (pawn == null)
         {
+            EnemySpawnSystem ess = FindAnyObjectByType<EnemySpawnSystem>();
+            ess.activeEnemys.Remove(this.gameObject);
             Destroy(this.gameObject);
+            return;
         }
         base.Update();
         MakeDecisions();
@@ -96,6 +99,10 @@ public class AIController : Controller
 
     public override void MakeDecisions()
     {
+        if(agent == null)
+        {
+            return;
+        }
         
         // If we don't have a pawn, we can't make decisions for it, so do nothing
         if (pawn == null)

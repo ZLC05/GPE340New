@@ -20,6 +20,12 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/GameOver.unity
     guid: a6c62860c261a914883300135489d442
+  - enabled: 1
+    path: Assets/Scenes/Tutorial.unity
+    guid: b195956cf99735145bdbbf3e6ef2cda2
+  - enabled: 1
+    path: Assets/Scenes/AudioSettings.unity
+    guid: 75e8834bc2f9a6340950cff437daf0e3
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0

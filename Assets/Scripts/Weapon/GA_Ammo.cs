@@ -1,3 +1,4 @@
+using TMPro;
 using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.Events;
@@ -11,15 +12,16 @@ public class GA_Ammo : MonoBehaviour
     public UnityEvent OnFail;
     public UnityEvent OnSecondarySuccess;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    [Header("UI")]
+    [SerializeField] TextMeshProUGUI ammoText;
 
-    // Update is called once per frame
-    void Update()
+    public bool dontUpdateUI;
+    private void Start()
     {
+
+        ammoText = GameObject.Find("AmmoTextField").GetComponent<TextMeshProUGUI>();
+        ammo = maxAmmo;
+        updateAmmoUI();
         
     }
 
@@ -27,7 +29,7 @@ public class GA_Ammo : MonoBehaviour
     {
         if(ammo >= ammoPerShot)
         {
-            ammo -= ammoPerShot;
+            SubtractAmmo(ammoPerShot);
             OnSuccess.Invoke();
         }
         else
@@ -38,31 +40,29 @@ public class GA_Ammo : MonoBehaviour
 
     public void TryToShootSecondary()
     {
-        Debug.Log("Shooting Secondary");
-        if (ammo >= ammoPerShot)
-        {
-            OnSecondarySuccess.Invoke();
-            
-            ammo = 0;
-            
-        }
-        else
-        {
-            OnFail.Invoke();
-        }
+        //There will be no secendary fire
     }
 
 
     public void SubtractAmmo(int ammoToLose)
     {
+        updateAmmoUI();
         ammo -= ammoToLose;
         ammo = Mathf.Clamp(ammo, 0, maxAmmo);
+        updateAmmoUI();
     }
 
 
-    public void AddAmmo(int ammoAdding)
+    public void resetAmmo()
     {
-        ammo += ammoAdding;
+        
+        ammo = maxAmmo;
         ammo = Mathf.Clamp(ammo, 0, maxAmmo);
+        updateAmmoUI();
+    }
+
+    void updateAmmoUI()
+    {
+        if (dontUpdateUI) ammoText.text = "AMMO: " + ammo.ToString() + "/" + maxAmmo.ToString();
     }
 }

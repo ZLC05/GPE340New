@@ -1,10 +1,23 @@
 
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using UnityEngine.Rendering;
 public class ControllerPlayer : Controller
 {
     public Camera playerCam;
+
+
+    [Header("Interaction Stuff")]
+
+    public GameObject interactOrigin;
+    public float interactRadius;
+    public LayerMask interactionLayer;
+
+
+
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     protected override void Start()
     {
@@ -20,12 +33,10 @@ public class ControllerPlayer : Controller
 
     public override void MakeDecisions()
     {
-
-
         Vector3 moveVector = new Vector3(Input.GetAxis("Horizontal"), 0, Input.GetAxis("Vertical"));
         pawn.Move(moveVector);
 
-        //TODO: find the point on the foot plan that the mouse is overlapping and rotate towards it;
+
         Plane footplane;
         footplane = new Plane(Vector3.up, pawn.transform.position);
 
@@ -62,29 +73,35 @@ public class ControllerPlayer : Controller
             pawn.weapon.OnPrimaryFireEnd.Invoke();
             
         }
-
-        if (Input.GetMouseButtonDown(0))
-        {
-            pawn.weapon.OnSecondaryFireStart.Invoke();
-        }
         //Add a Reload function
 
-
-
-        //reactivate when changing the system
-        /*
-        if (Input.GetKeyDown(KeyCode.Space))
+        //Adding a Interaction button
+        if ((Input.GetKeyDown(KeyCode.E)))
         {
-            pawn.weapon.OnSecondaryFireStart.Invoke();
+
+            Interact();
+
         }
-        if (Input.GetKeyUp(KeyCode.Space))
-        {
-            pawn.weapon.OnSecondaryFireEnd.Invoke();
-        }
-        */
     }
 
+    void Interact()
+    {
+        //grabs all objects in the radius and finds the closest one that it can interact with
+        Collider[] collidedObj = Physics.OverlapSphere(interactOrigin.transform.position, interactRadius, interactionLayer);
 
+        if (collidedObj.Length > 0)
+        {
+            foreach (Collider col in collidedObj)
+            {
+                col.gameObject.GetComponent<ShopsScripts>().Purchase();
+            }
+        }
+        else
+        {
+            //Do Nothing
+        }
+
+    }
 
     //Posseses and Unposseses.
     public override void Posess(Pawn pawnToPosses)
@@ -94,5 +111,12 @@ public class ControllerPlayer : Controller
     public override void UnPosess()
     {
         base.UnPosess();
+    }
+
+    //gizmos show the interaction box
+    private void OnDrawGizmos()
+    {
+        Gizmos.color = Color.yellow;
+        Gizmos.DrawWireSphere(interactOrigin.transform.position, interactRadius);
     }
 }

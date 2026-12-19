@@ -2,8 +2,8 @@ using UnityEngine;
 
 public class GA_PepisPistol : MonoBehaviour
 {
-    [Tooltip("Whats le max range")]
-    public float fireDistance;
+    [Tooltip("Whats teh bullet lifetime")]
+    public float lifetime;
     [Tooltip("Where the Pepis Apears")]
     public Transform firePoint;
     [Tooltip("The Pepis Object Themselfs")]
@@ -15,17 +15,16 @@ public class GA_PepisPistol : MonoBehaviour
 
     private bool AutoFire;
 
+    //Pepis gun is supposed to be a basic pistol. Get the job done type of gun
 
     public void Shoot()
     {
-        GameObject thePepis = Instantiate<GameObject>(pepisBullet, transform.position, transform.rotation);
+        GameObject thePepis = Instantiate<GameObject>(pepisBullet, firePoint.transform.position, firePoint.rotation);
         //get the gameobject of the pepis and add force from the script here
 
-        
+        //Get the pepis script from the bullet and apply a force going from the firepoints forward force
+        thePepis.GetComponent<pepisBullet>().firePepis(appliedForce, firePoint.transform.forward);
 
-
-        //Shoot out a Pepis Bullet and add force to it. Inside of the Pepis Script,
-        //make it explode and deal damage to all enemys nearby
-        //extra points if you scale the damage based on how far away they are from the explosion.
+        Destroy(thePepis, lifetime);
     }
 }

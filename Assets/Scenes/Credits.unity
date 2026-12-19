@@ -309,7 +309,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Here is where the wall of credits is
+  m_text: "TENNA MODEL:  \nThatAverageJoe\n\nENVIORNMENT MODELS:\nKenny Assets\n\nENEMY
+    MODELS & ANIMATIONS:\nMixamo\n\nPROGRAMMING:\nSixer(Me)\n\nMusic:\nTV TIME -
+    TOBY FOX\nsrs tho i dont own the song\nand it is legit a placeholder so i\ncan
+    turn this assignment in\nlol"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}

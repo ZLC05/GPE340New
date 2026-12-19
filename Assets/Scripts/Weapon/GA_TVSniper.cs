@@ -31,6 +31,7 @@ public class GA_TVSniper : GameAction
 
     public void Shoot()
     {
+        //Spread system? it don work well, need a better spread system
         Vector3 vectorPointForward = firepoint.forward;
         float accuracyPercent = Random.Range(0, 1 - accuracy);
         float rotationDegrees = Mathf.Lerp(-maxAccuracy, maxAccuracy, accuracyPercent);
@@ -76,7 +77,7 @@ public class GA_TVSniper : GameAction
 
 
     }
-
+    //scrapped
     public void SecondaryShoot()
     {
         GA_Ammo ammo = GetComponent<GA_Ammo>();

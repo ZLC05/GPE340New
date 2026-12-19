@@ -48,5 +48,5 @@ MonoBehaviour:
   controller: {fileID: 5573051108165320175}
   enemyPawnSummon: {fileID: 1614011131992730093, guid: 4ba21f7a7b1698c418640e15cf298643, type: 3}
   agent: {fileID: 0}
-  stoppingDistance: 3
+  stoppingDistance: 7
   targetTransform: {fileID: 0}

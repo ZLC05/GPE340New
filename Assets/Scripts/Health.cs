@@ -33,6 +33,15 @@ public class Health : MonoBehaviour
 
     }
 
+    public void heal(float healingDone)
+    {
+        currentHealth += healingDone;
+        currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
+        updateHealthText();
+
+        //make unity event with particle effects maybe
+    }
+
     public void TakeDamage(float damageDone)
     {
 
@@ -62,7 +71,7 @@ public class Health : MonoBehaviour
     {
         if (healthtext != null)
         {
-            healthtext.text = "HEALTH:\n" + currentHealth + "/" + maxHealth;
+            healthtext.text = "HEALTH:" + currentHealth + "/" + maxHealth;
         }
     }
     public void Die()
