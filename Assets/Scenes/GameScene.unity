@@ -15564,6 +15564,19 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 65e8f9f737415f94d85ea56e36cdf87f, type: 3}
   m_PrefabInstance: {fileID: 718902985}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &719468309
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1203361305}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 324c308442631f0428321e684ad18ac5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RagdollManager
+  isRagdolling: 0
 --- !u!1001 &719653125
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -37496,8 +37509,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.04816951, y: 0.083062574, z: 0.11413285}
-  m_Center: {x: 0, y: -0.00070434436, z: 0.057066426}
+  m_Size: {x: 0, y: 0, z: 0}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!4 &1723294100 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 65e8f9f737415f94d85ea56e36cdf87f, type: 3}
@@ -46530,6 +46543,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5914267399210536026, guid: bc7182ef950d37e4589b3b3a33743eca, type: 3}
       insertIndex: -1
       addedObject: {fileID: 464972722}
+    - targetCorrespondingSourceObject: {fileID: 5914267399210536026, guid: bc7182ef950d37e4589b3b3a33743eca, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 719468309}
     - targetCorrespondingSourceObject: {fileID: 4573261873485630516, guid: bc7182ef950d37e4589b3b3a33743eca, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1720119418}

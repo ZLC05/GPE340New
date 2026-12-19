@@ -4,13 +4,14 @@ using UnityEngine;
 
 public class RagdollManager : MonoBehaviour
 {
-
+    //list of colliders, rigid bodys, and animator needed for ragdolling
     private Collider mainCollider;
     private List<Collider> subColliders;
     private Rigidbody mainRB;
     private List<Rigidbody> subRB;
     private Animator animator;
 
+    //activates the ragdoll state
     public bool isRagdolling;
 
     
@@ -30,21 +31,30 @@ public class RagdollManager : MonoBehaviour
         //Same thing as before but with Rigidbodys
         subRB = GetComponentsInChildren<Rigidbody>().ToList<Rigidbody>();
         subRB.Remove(mainRB);
+    }
 
-        applyRagdoll();
+    private void Update()
+    {
+        //Whenever the player toggles the ragdoll with T, it will flip and flop between states
+        if (Input.GetKeyDown(KeyCode.T))
+        {
+            toggleRagdoll();
+        }
     }
 
     //toggles the ragdoll states
     public void toggleRagdoll()
     {
+        //flip the bool
         isRagdolling = !isRagdolling;
 
+        //apply le dolling rag
         applyRagdoll();
     }
 
     public void applyRagdoll()
     {
-        if (!isRagdolling)
+        if (isRagdolling)
         {
             ActivateRagdoll();
         }
